@@ -1,0 +1,8 @@
+fusesoc
+cocotb
+pytest
+pyserial
+pyyaml
+# lowRISC IP generators (primgen) used by FuseSoC when setting up Ibex and OpenTitan cores
+mako
+hjson

@@ -1,0 +1,16 @@
+# docker compose run --rm eda
+# Set WORK_DIR to the folder holding your repos. Vendor tool folders are optional:
+# uncomment and point them at a Linux install of Vivado or Quartus.
+services:
+  eda:
+    build: .
+    image: eda-env:latest
+    working_dir: /work
+    volumes:
+      - ${WORK_DIR:-..}:/work
+      # - /tools/Xilinx:/tools/Xilinx:ro
+      # - /tools/intelFPGA:/tools/intelFPGA:ro
+    # environment:
+    #   - PATH=/tools/Xilinx/Vivado/2025.2/bin:/opt/venv/bin:/opt/xpack/riscv-gcc/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    stdin_open: true
+    tty: true
